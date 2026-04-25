@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Player</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.8.4/plyr.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Standalone Web Player</p>
+          <h1>Play video from any URL</h1>
+          <p>Paste a YouTube URL or direct media link and click <strong>Load video</strong>.</p>
+        </div>
+      </header>
+
+      <section class="player-panel">
+        <div class="controls">
+          <label for="source-url">Video URL</label>
+          <div class="input-row">
+            <input id="source-url" type="text" placeholder="https://www.youtube.com/watch?v=..." aria-label="Video URL" />
+            <button id="load-button" type="button">Load video</button>
+          </div>
+          <p class="hint">Supports YouTube links, direct video URLs, streaming links, and YouTube playlists.</p>
+          <p id="status-message" class="status-message" aria-live="polite"></p>
+        </div>
+
+        <div class="video-wrapper">
+          <video id="player" playsinline controls crossorigin></video>
+          <div class="download-row">
+            <a id="download-link" class="download-link" href="#" download hidden>Download this source</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="examples">
+        <h2>Example URLs</h2>
+        <ul>
+          <li><button class="example" type="button" data-url="https://www.youtube.com/watch?v=bTqVqk7FSmY">YouTube example</button></li>
+          <li><button class="example" type="button" data-url="https://www.youtube.com/playlist?list=PLrAXtmRdnEQy6eKCJdJfT1z9X7d5s5s5">YouTube playlist</button></li>
+          <li><button class="example" type="button" data-url="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-720p.mp4">MP4 direct link</button></li>
+          <li><button class="example" type="button" data-url="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-1080p.mp4">Downloadable MP4</button></li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="https://cdn.plyr.io/3.8.4/plyr.polyfilled.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
